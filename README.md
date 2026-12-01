@@ -8,11 +8,15 @@ O Rota Vital da Parte 1 refatorado com o planejamento da Parte 2: **seis bounded
 |---|---|
 | 🌐 **Site no ar** | https://hemocentro-api.onrender.com (mesmo serviço da Parte 1, agora com a versão refatorada; ver [Deploy](#6-esteira-deploy-e-teste-de-fumaça)) |
 | 🔖 **Versão publicada** | https://hemocentro-api.onrender.com/api/info (campo `versao` = SHA do commit) |
+| ⏳ **Primeiro acesso** | **Até ~2 min 30 s para acordar** (plano gratuito do Render; ver aviso abaixo) |
 | 📦 **Repositório** | https://github.com/egs3-coder/Parte-3-SO |
 | ⚙️ **Esteira** | https://github.com/egs3-coder/Parte-3-SO/actions |
 | 🔴🟢 **Ciclo TDD** | [PR #1 · Agregado Requisição em TDD](https://github.com/egs3-coder/Parte-3-SO/pull/1) (vermelho → verde → refatoração) |
 | 🧭 **Planejamento (Parte 2)** | [`docs/arquitetura/`](docs/arquitetura/) · repositório [Trabalho-U2-Parte-2](https://github.com/egs3-coder/Trabalho-U2-Parte-2-Planejamento-da-remodelagem) |
 | 🐳 **Base (Parte 1)** | repositório [SO](https://github.com/egs3-coder/SO) |
+
+
+> ⏳ **Atenção: o site leva até ~2 min 30 s para acordar.** O serviço está no plano gratuito do Render, que desliga a aplicação depois de uns 15 minutos sem acesso. Na primeira visita, a página fica carregando enquanto o container sobe, o Flyway confere o banco e o Spring inicia; nas visitas seguintes ela responde na hora. Abra o link uns 3 minutos antes de usar (ou da apresentação) e espere carregar.
 
 Java 21 · Spring Boot 3.5 · PostgreSQL 17 · Flyway · JUnit 5 · ArchUnit · Cucumber 7 · Testcontainers · Docker · GitHub Actions · GHCR · Render
 
@@ -249,6 +253,8 @@ push / pull request
 
 Rollback: *Actions → CI/CD → Run workflow* com o SHA de uma versão anterior (igual à Parte 1).
 
+**Tempo para acordar (plano gratuito).** O Render desliga o serviço depois de uns 15 minutos sem acesso. Medimos **cerca de 2 min 30 s** para o primeiro acesso responder: o container sobe, o Flyway valida as migrações e o Spring inicializa os seis contextos. Por isso o `deploy-render.sh` espera até 10 minutos pela versão nova antes de rodar o teste de fumaça, e por isso a demonstração deve começar com o site já aberto.
+
 ### Configuração única para ligar o deploy (feita por alguém do squad com acesso ao Render)
 
 O deploy usa o **mesmo serviço `hemocentro-api` da Parte 1**. Como este é um repositório novo, o segredo e a variável precisam ser cadastrados aqui; enquanto `APP_URL` não existir, a esteira roda testes e imagem e pula o deploy (fica verde, sem publicar).
@@ -283,18 +289,20 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 | **Finalidade (deploy)** | O Claude orientou, passo a passo, a configuração do deploy da versão nova; **quem executou foi o squad**, nas próprias contas: <br>• **Render:** o banco gratuito da Parte 1 estava suspenso (expirado); o squad apagou o banco, recriou pelo Blueprint `hemocentro` (o sync religou as variáveis `DB_*` da API) e trocou a imagem do serviço `hemocentro-api` de `ghcr.io/egs3-coder/so` para `ghcr.io/egs3-coder/parte-3-so`; <br>• **GitHub:** o squad conferiu que o pacote `parte-3-so` está público, cadastrou o secret `RENDER_DEPLOY_HOOK_URL` e a variável `APP_URL` e fez o merge do PR #1. <br>Depois do merge, o Claude leu o resultado da esteira e corrigiu dois erros dele próprio: `features/` fora do build da imagem e o `grep` do teste de fumaça. Com isso, o deploy e o teste de fumaça ficaram verdes (commit `4c878e6`). |
 | **O que a IA não decidiu** | O domínio, os contextos, as invariantes I1–I5, a regra de plasma (devolutiva de 13/11), o glossário, o cenário Gherkin e as decisões dos ADRs vieram da Parte 2, feita e validada pelo squad. |
 | **Como foi validado (automático)** | Cada mudança passou pela esteira: os testes de domínio e o Cucumber ficaram **vermelhos** com o esqueleto e **verdes** com a implementação (PR #1); o ArchUnit confere a regra de dependência; os testes de integração rodam contra PostgreSQL 17 real; a aceitação HTTP percorre os seis contextos; o teste de fumaça confere a versão publicada. |
-| **Como foi validado (pelo squad)** | Validação humana feita por integrantes do squad, conforme a lista abaixo. Só está marcado o que foi feito de fato. |
+| **Como foi validado (pelo squad)** | O código foi praticamente todo gerado pelo Claude. A validação humana está listada abaixo com o nome de quem fez cada conferência; só está marcado o que foi feito de fato. |
 
-- [x] Configuração do deploy (Render e GitHub) feita pelo squad, com a versão nova conferida em `/api/info` (23/11/2026)
-- [x] Fluxo de ponta a ponta feito no site publicado: requisição registrada, alocada, atendida, despachada e entregue; alocação incompatível recusada pelo agregado com "Tipo sanguíneo incompatível" (23/11/2026)
-- [x] Mensagens de recusa conferidas contra o `.feature` e o glossário da Parte 2 (24/11/2026)
-- [x] Matrizes de compatibilidade de hemácias e plasma conferidas contra o material da aula, no site publicado (24/11/2026)
-- [x] Ciclo vermelho → verde → refatoração revisado no PR #1 (24/11/2026)
-- [ ] Apresentação ensaiada (o professor sorteia quem explica cada parte)
+- [x] **Ewerton Guilherme da Silva:** configurou o deploy no Render e no GitHub (banco recriado pelo Blueprint, imagem trocada para `parte-3-so`, secret e variável cadastrados, merge do PR #1) e conferiu a versão nova em `/api/info` (23/11/2026)
+- [x] **Ewerton Guilherme da Silva:** fez o fluxo de ponta a ponta no site publicado (REQ-001 registrada, alocada, atendida, despachada e entregue) e conferiu a recusa do agregado com "Tipo sanguíneo incompatível" (REQ-002) (23/11/2026)
+- [x] **Ewerton Guilherme da Silva:** conferiu as mensagens de recusa do `Requisicao.java` contra o `features/alocar_bolsa.feature` e o glossário da Parte 2 (24/11/2026)
+- [x] **Ewerton Guilherme da Silva:** conferiu célula por célula as matrizes de compatibilidade de hemácias e plasma no site publicado contra o material da aula (24/11/2026)
+- [x] **Ewerton Guilherme da Silva:** revisou o ciclo vermelho → verde → refatoração no PR #1 (commit `63ad03a` com ❌ no check `testes`; commits seguintes com ✅) (24/11/2026)
+- [ ] **Ewerton, Pablo, João, Lucas, Saulo, Thiago e Eloi:** ensaiaram a apresentação, cada um explicando a parte da seção 1
 
 ---
 
 ## 9. Roteiro da apresentação (01/12)
+
+> **Antes de gravar ou apresentar:** abra https://hemocentro-api.onrender.com **uns 3 minutos antes** e espere a página carregar. O plano gratuito do Render leva até ~2 min 30 s para acordar; não comece a demonstração com o site frio.
 
 | Tempo | Enunciado | O que mostrar |
 | --- | --- | --- |
