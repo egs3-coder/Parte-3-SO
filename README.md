@@ -8,6 +8,7 @@ O Rota Vital da Parte 1 refatorado com o planejamento da Parte 2: **seis bounded
 |---|---|
 | 🌐 **Site no ar** | https://hemocentro-api.onrender.com (mesmo serviço da Parte 1, agora com a versão refatorada; ver [Deploy](#6-esteira-deploy-e-teste-de-fumaça)) |
 | 🔖 **Versão publicada** | https://hemocentro-api.onrender.com/api/info (campo `versao` = SHA do commit) |
+| 🎬 **Vídeo da apresentação** | https://youtu.be/q74_iUoM-GM (7 min 20 s, com legendas em português) |
 | ⏳ **Primeiro acesso** | **Até ~2 min 30 s para acordar** (plano gratuito do Render; ver aviso abaixo) |
 | 📦 **Repositório** | https://github.com/egs3-coder/Parte-3-SO |
 | ⚙️ **Esteira** | https://github.com/egs3-coder/Parte-3-SO/actions |
@@ -296,11 +297,14 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 - [x] **Ewerton Guilherme da Silva:** conferiu as mensagens de recusa do `Requisicao.java` contra o `features/alocar_bolsa.feature` e o glossário da Parte 2 (24/11/2026)
 - [x] **Ewerton Guilherme da Silva:** conferiu célula por célula as matrizes de compatibilidade de hemácias e plasma no site publicado contra o material da aula (24/11/2026)
 - [x] **Ewerton Guilherme da Silva:** revisou o ciclo vermelho → verde → refatoração no PR #1 (commit `63ad03a` com ❌ no check `testes`; commits seguintes com ✅) (24/11/2026)
+- [x] **Ewerton Guilherme da Silva:** gravou o vídeo da apresentação, seguindo o roteiro da seção 9 (01/12/2026). Na edição, o Claude acrescentou as legendas e telas com o código, os logs da esteira e capturas do site publicado nos trechos em que a tela não mostrava o que estava sendo falado; o áudio é a gravação original
 - [ ] **Ewerton, Pablo, João, Lucas, Saulo, Thiago e Eloi:** ensaiaram a apresentação, cada um explicando a parte da seção 1
 
 ---
 
 ## 9. Roteiro da apresentação (01/12)
+
+**Vídeo gravado:** https://youtu.be/q74_iUoM-GM
 
 > **Antes de gravar ou apresentar:** abra https://hemocentro-api.onrender.com **uns 3 minutos antes** e espere a página carregar. O plano gratuito do Render leva até ~2 min 30 s para acordar; não comece a demonstração com o site frio.
 
