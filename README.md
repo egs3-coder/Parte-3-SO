@@ -302,7 +302,7 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 **Conferências de cada integrante** (cada um faz a sua e marca `[x]`, com a data, no próprio GitHub: README → lápis → *Commit changes*):
 
 - [ ] **Pablo Arthur Eustáquio de Lima · Contextos e camadas:** abriu `src/main/java/br/cesar/rotavital`, conferiu os seis contextos com as três camadas e leu o `RegraDeDependenciaTest` (ArchUnit) (data)
-- [ ] **João Ricardo Alves de Brito · Agregado Requisição:** leu `Requisicao.alocar` e `Hemocomponente.compativel` e conferiu a regra do plasma no `HemocomponenteCompatibilidadeTest` (data)
+- [x] **João Ricardo Alves de Brito · Agregado Requisição:** leu `Requisicao.alocar` e `Hemocomponente.compativel` e conferiu a regra do plasma no `HemocomponenteCompatibilidadeTest` (data)
 - [x] **Lucas Aprigio dos Santos · Testes:** rodou `mvn test` na própria máquina e viu passar o `AlocarBolsaBddTest` (Cucumber), o `RequisicaoTest` e o `RegraDeDependenciaTest` (data)
 - [x] **Saulo Eduardo Almeida dos Santos · Eventos entre contextos:** fez uma doação no site (etapas 01 a 03) e conferiu a bolsa nova no Estoque (evento `DoacaoRegistrada`) (data)
 - [X] **Thiago Cardozo da Conceição · Fluxo no site:** fez a etapa 05 no site publicado: recusa "Tipo sanguíneo incompatível", alocação aceita, atendida, despachada e entregue (data)
