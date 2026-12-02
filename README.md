@@ -306,7 +306,7 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 - [x] **Lucas Aprigio dos Santos · Testes:** rodou `mvn test` na própria máquina e viu passar o `AlocarBolsaBddTest` (Cucumber), o `RequisicaoTest` e o `RegraDeDependenciaTest` (data)
 - [ ] **Saulo Eduardo Almeida dos Santos · Eventos entre contextos:** fez uma doação no site (etapas 01 a 03) e conferiu a bolsa nova no Estoque (evento `DoacaoRegistrada`) (data)
 - [ ] **Thiago Cardozo da Conceição · Fluxo no site:** fez a etapa 05 no site publicado: recusa "Tipo sanguíneo incompatível", alocação aceita, atendida, despachada e entregue (data)
-- [ ] **Eloi de Lima Sousa · Transporte e telemetria:** enviou uma leitura de 50 °F na etapa 05 e conferiu a conversão para 10 °C e a excursão de temperatura (data)
+- [X] **Eloi de Lima Sousa · Transporte e telemetria:** enviou uma leitura de 50 °F na etapa 05 e conferiu a conversão para 10 °C e a excursão de temperatura (data)
 
 
 ---
