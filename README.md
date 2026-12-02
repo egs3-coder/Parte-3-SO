@@ -298,7 +298,6 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 - [x] **Ewerton Guilherme da Silva:** conferiu célula por célula as matrizes de compatibilidade de hemácias e plasma no site publicado contra o material da aula (24/11/2026)
 - [x] **Ewerton Guilherme da Silva:** revisou o ciclo vermelho → verde → refatoração no PR #1 (commit `63ad03a` com ❌ no check `testes`; commits seguintes com ✅) (24/11/2026)
 - [x] **Ewerton Guilherme da Silva:** gravou o vídeo da apresentação, seguindo o roteiro da seção 9 (01/12/2026). Na edição, o Claude acrescentou as legendas e telas com o código, os logs da esteira e capturas do site publicado nos trechos em que a tela não mostrava o que estava sendo falado; o áudio é a gravação original
-- [ ] **Ewerton, Pablo, João, Lucas, Saulo, Thiago e Eloi:** ensaiaram a apresentação, cada um explicando a parte da seção 1
 
 **Conferências de cada integrante** (cada um faz a sua e marca `[x]`, com a data, no próprio GitHub: README → lápis → *Commit changes*):
 
