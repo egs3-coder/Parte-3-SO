@@ -300,6 +300,16 @@ Declaração conforme a **PO-CESAR-021**, categoria **Condicionado** (uso permit
 - [x] **Ewerton Guilherme da Silva:** gravou o vídeo da apresentação, seguindo o roteiro da seção 9 (01/12/2026). Na edição, o Claude acrescentou as legendas e telas com o código, os logs da esteira e capturas do site publicado nos trechos em que a tela não mostrava o que estava sendo falado; o áudio é a gravação original
 - [ ] **Ewerton, Pablo, João, Lucas, Saulo, Thiago e Eloi:** ensaiaram a apresentação, cada um explicando a parte da seção 1
 
+**Conferências de cada integrante** (cada um faz a sua e marca `[x]`, com a data, no próprio GitHub: README → lápis → *Commit changes*):
+
+- [ ] **Pablo Arthur Eustáquio de Lima · Contextos e camadas:** abriu `src/main/java/br/cesar/rotavital`, conferiu os seis contextos com as três camadas e leu o `RegraDeDependenciaTest` (ArchUnit) (data)
+- [ ] **João Ricardo Alves de Brito · Agregado Requisição:** leu `Requisicao.alocar` e `Hemocomponente.compativel` e conferiu a regra do plasma no `HemocomponenteCompatibilidadeTest` (data)
+- [ ] **Lucas Aprigio dos Santos · Testes:** rodou `mvn test` na própria máquina e viu passar o `AlocarBolsaBddTest` (Cucumber), o `RequisicaoTest` e o `RegraDeDependenciaTest` (data)
+- [ ] **Saulo Eduardo Almeida dos Santos · Eventos entre contextos:** fez uma doação no site (etapas 01 a 03) e conferiu a bolsa nova no Estoque (evento `DoacaoRegistrada`) (data)
+- [ ] **Thiago Cardozo da Conceição · Fluxo no site:** fez a etapa 05 no site publicado: recusa "Tipo sanguíneo incompatível", alocação aceita, atendida, despachada e entregue (data)
+- [ ] **Eloi de Lima Sousa · Transporte e telemetria:** enviou uma leitura de 50 °F na etapa 05 e conferiu a conversão para 10 °C e a excursão de temperatura (data)
+
+
 ---
 
 ## 9. Roteiro da apresentação (01/12)
